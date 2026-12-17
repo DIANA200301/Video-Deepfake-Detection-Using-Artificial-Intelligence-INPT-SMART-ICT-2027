@@ -1,0 +1,1 @@
+{"name":"celebdf-local","private":true,"version":"1.0.0","scripts":{"build":"node build.cjs"},"dependencies":{"react":"https://registry.npmjs.org/react/-/react-19.2.7.tgz","react-dom":"https://registry.npmjs.org/react-dom/-/react-dom-19.2.7.tgz","scheduler":"https://registry.npmjs.org/scheduler/-/scheduler-0.27.0.tgz"}}

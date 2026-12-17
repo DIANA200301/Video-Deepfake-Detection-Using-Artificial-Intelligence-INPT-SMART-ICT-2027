@@ -1,0 +1,8 @@
+.env
+node_modules/
+__pycache__/
+*.log
+*.mp4
+*.pth
+.venv/
+reports/

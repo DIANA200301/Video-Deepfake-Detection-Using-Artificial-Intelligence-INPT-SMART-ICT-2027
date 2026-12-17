@@ -1,0 +1,235 @@
+{
+  "runtime": {
+    "seconds": 1198.2983035730003,
+    "device": "cpu",
+    "workers": 6,
+    "signature": "4d040f1e05d65ce774f01bdc7703c4fa8c13f16609afce269f073a24eb1da7db",
+    "processed": 23760,
+    "reused": 30
+  },
+  "frames": 23760,
+  "faces": 23750,
+  "bytes": 1350938108,
+  "partition": {
+    "train": {
+      "total": 17400,
+      "success": 17390,
+      "rate": 0.9994252873563219,
+      "statuses": {
+        "ok": 17390,
+        "no_face": 10
+      }
+    },
+    "validation": {
+      "total": 4360,
+      "success": 4360,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 4360
+      }
+    },
+    "test": {
+      "total": 2000,
+      "success": 2000,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 2000
+      }
+    }
+  },
+  "label": {
+    "1": {
+      "total": 8080,
+      "success": 8071,
+      "rate": 0.9988861386138614,
+      "statuses": {
+        "ok": 8071,
+        "no_face": 9
+      }
+    },
+    "0": {
+      "total": 15680,
+      "success": 15679,
+      "rate": 0.9999362244897959,
+      "statuses": {
+        "ok": 15679,
+        "no_face": 1
+      }
+    }
+  },
+  "source": {
+    "Celeb-real": {
+      "total": 3080,
+      "success": 3072,
+      "rate": 0.9974025974025974,
+      "statuses": {
+        "ok": 3072,
+        "no_face": 8
+      }
+    },
+    "Celeb-synthesis": {
+      "total": 15680,
+      "success": 15679,
+      "rate": 0.9999362244897959,
+      "statuses": {
+        "ok": 15679,
+        "no_face": 1
+      }
+    },
+    "YouTube-real": {
+      "total": 5000,
+      "success": 4999,
+      "rate": 0.9998,
+      "statuses": {
+        "ok": 4999,
+        "no_face": 1
+      }
+    }
+  },
+  "partition_label": {
+    "train/1": {
+      "total": 5860,
+      "success": 5851,
+      "rate": 0.9984641638225256,
+      "statuses": {
+        "ok": 5851,
+        "no_face": 9
+      }
+    },
+    "train/0": {
+      "total": 11540,
+      "success": 11539,
+      "rate": 0.9999133448873484,
+      "statuses": {
+        "ok": 11539,
+        "no_face": 1
+      }
+    },
+    "validation/1": {
+      "total": 1460,
+      "success": 1460,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 1460
+      }
+    },
+    "validation/0": {
+      "total": 2900,
+      "success": 2900,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 2900
+      }
+    },
+    "test/1": {
+      "total": 760,
+      "success": 760,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 760
+      }
+    },
+    "test/0": {
+      "total": 1240,
+      "success": 1240,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 1240
+      }
+    }
+  },
+  "partition_source": {
+    "train/Celeb-real": {
+      "total": 2340,
+      "success": 2332,
+      "rate": 0.9965811965811966,
+      "statuses": {
+        "ok": 2332,
+        "no_face": 8
+      }
+    },
+    "train/Celeb-synthesis": {
+      "total": 11540,
+      "success": 11539,
+      "rate": 0.9999133448873484,
+      "statuses": {
+        "ok": 11539,
+        "no_face": 1
+      }
+    },
+    "train/YouTube-real": {
+      "total": 3520,
+      "success": 3519,
+      "rate": 0.9997159090909091,
+      "statuses": {
+        "ok": 3519,
+        "no_face": 1
+      }
+    },
+    "validation/Celeb-real": {
+      "total": 580,
+      "success": 580,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 580
+      }
+    },
+    "validation/Celeb-synthesis": {
+      "total": 2900,
+      "success": 2900,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 2900
+      }
+    },
+    "validation/YouTube-real": {
+      "total": 880,
+      "success": 880,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 880
+      }
+    },
+    "test/Celeb-real": {
+      "total": 160,
+      "success": 160,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 160
+      }
+    },
+    "test/Celeb-synthesis": {
+      "total": 1240,
+      "success": 1240,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 1240
+      }
+    },
+    "test/YouTube-real": {
+      "total": 600,
+      "success": 600,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 600
+      }
+    }
+  },
+  "failure_gap_fake_minus_real_pp": -0.105008587593447,
+  "celebrity_failure_gap_pp": -0.2533627087198509,
+  "statuses": {
+    "ok": 23750,
+    "no_face": 10
+  },
+  "videos": 1188,
+  "videos_without_face": [],
+  "videos_with_failures": 9,
+  "coverage_histogram": {
+    "20": 1179,
+    "19": 8,
+    "18": 1
+  },
+  "matched_families": 139,
+  "matched_gap_pp": -0.2158273381294964,
+  "multiple_candidates": 2145
+}

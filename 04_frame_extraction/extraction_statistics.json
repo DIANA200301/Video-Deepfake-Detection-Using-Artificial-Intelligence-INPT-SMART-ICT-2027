@@ -1,0 +1,22 @@
+{
+  "videos": 1188,
+  "frames": 23760,
+  "labels": {
+    "train": {
+      "1": 5860,
+      "0": 11540
+    },
+    "validation": {
+      "1": 1460,
+      "0": 2900
+    },
+    "test": {
+      "1": 760,
+      "0": 1240
+    }
+  },
+  "png_bytes": 6580119319,
+  "unique_pixel_hashes": 23759,
+  "cross_split_pixels": [],
+  "unlisted_pngs": []
+}

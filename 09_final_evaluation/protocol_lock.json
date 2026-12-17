@@ -1,0 +1,65 @@
+{
+  "evaluation": {
+    "candidate": "EfficientNet-B0",
+    "primary_threshold": 0.6591892287135124,
+    "secondary_threshold": 0.30511687536491083,
+    "positive": 0,
+    "aggregation": "mean_frame_softmax_zero",
+    "batch_size": 16,
+    "cpu_threads": 3,
+    "seed": 42,
+    "bootstrap_replicates": 2000,
+    "interval": [
+      2.5,
+      97.5
+    ],
+    "calibration_bins": 10
+  },
+  "deployment": {
+    "model": "EfficientNet-B0",
+    "threshold": 0.6591892287135124,
+    "min_usable_faces": 5,
+    "samples": 20,
+    "confidence": 0.95,
+    "min_face_size": 20,
+    "margin": 0.15,
+    "max_frames": 18000,
+    "max_pixels": 8294400,
+    "max_bytes": 536870912,
+    "normalization": "imagenet"
+  },
+  "validation_auc": {
+    "CNN": 0.9548417572035901,
+    "EfficientNet-B0": 0.9939537080774682
+  },
+  "files": {
+    "data/raw/Celeb-DF/List_of_testing_videos.txt": "d6a2b67c818c2656c19fa5df56f8bc59ed377580e0bcb464af4cbe535848c98b",
+    "03_dataset_splitting/grouping_manifest.csv": "68529e6178043555183af8fcb6ec57ed792457fbb20b3ed918dcf115b71c4638",
+    "03_dataset_splitting/test.csv": "f10e7a17c3c697c683e9fe3d99a5de77a12865caabeaae2bb5e61b3fa866c109",
+    "04_frame_extraction/extract_frames.py": "e846f20312f0be48649b14f7fb595d79eb84d1745a7b82b02cd6394c9e2f2a2f",
+    "04_frame_extraction/extraction_config.yaml": "f0014eb7a10b8a044499484e828bbabe427b21986274aa03e6855c38fc1679fc",
+    "05_face_extraction/face_metadata.csv": "4e2e2213f650ab9f2277bd61d92fa3f6e5abf1d2c2986d2a1fb5b5e52fb160ab",
+    "05_face_extraction/face_config.yaml": "4f093d0acc1e79403370645f55fbcb2a30363928c2c9e5c77593542a7f10a26f",
+    "05_face_extraction/align_faces.py": "bc0dc04d3a75d3e578598a0d2e01603a65a9dea8cc63b6afcb5001d667305253",
+    "06_dataset_dataloader/transforms.py": "84fa455ba44884e6fe5ab4dea8733b6e371ed0a48df6e04d52bedc72d0cddee6",
+    "06_dataset_dataloader/dataset.py": "5dbf47683471c5e4a23aeb1ccdfbf95cc89c401e128d1fa9b2203ca9cd25eaaf",
+    "06_dataset_dataloader/dataset_config.yaml": "49f6009d94f0419eec346aaebed96c542e08f555f74945c9101b265346d66d29",
+    "09_final_evaluation/evaluation_config.yaml": "d0d9ac4ed8e89ff3a459263fe6f260cbed3d4c8376178c17632bac91f40b8739",
+    "09_final_evaluation/deployment_config.yaml": "25132e0f80891329ed48282a62790df0c7d814a17cebc5b69b3e00bae87846b9",
+    "09_final_evaluation/inference.py": "b1d71969884a83e1fea84e614ade145b916aead32008c0f76b30cea96a27a0b4",
+    "09_final_evaluation/metrics.py": "ee658de1c2891de7ea1fa9b00f9b4550fd46a2b407add544fed9a956d326ae5a",
+    "09_final_evaluation/evaluate_test.py": "03ffb1ec14174195cc69533ff6dc32e74c227b91b66074adbb18b7e45009751d",
+    "07_baseline_cnn/best_model.pth": "a62e2901f456491168da231111a17dee8d83b2bf4e87a68092a6ae11aecc6f89",
+    "07_baseline_cnn/last_checkpoint.pth": "3ac856503e014fcea4673bc1c9be8b3fe3f93097c462eb056807956ae2e2d188",
+    "07_baseline_cnn/model.py": "05efad4a548d3073575bdbed36fa85e0e244732fac7d0f3427239022b5a3a926",
+    "07_baseline_cnn/training_config.yaml": "30ce08eff6d2f55fec773ae062701eceb6520006747181680bbced62e8bfc0a5",
+    "07_baseline_cnn/training_statistics.json": "5b482f08be65e078ee8098324d9346f66c1730aed8fbb0f92a1f4a0f396571dc",
+    "07_baseline_cnn/validation_predictions.csv": "b36ca9fdb48431474a0377a7c75cc137f957f8bb514c14715dcaa3662cc26c6e",
+    "08_efficientnet_b0/best_model.pth": "9d6ced76dcb0aef38b5b5376c1a4382414235e0bbdae06755b970b1d96441b23",
+    "08_efficientnet_b0/last_checkpoint.pth": "ca343fa1669c65b93fe9ee531347b370dfdea6dfe8ee7c515f352be14a1bd93a",
+    "08_efficientnet_b0/model.py": "e203c231678bc79bbc948ba53ca7a323cd3dd4de432155b63a6fc301728921ef",
+    "08_efficientnet_b0/training_config.yaml": "706edc09af0224027d919ff22f465835040a9255bb28daba183a7a456ab9104b",
+    "08_efficientnet_b0/training_statistics.json": "4078480a37a65a2fd340da56fd21a31b095ec0d44e470984a53c15a1472606ce",
+    "08_efficientnet_b0/validation_predictions.csv": "853db5f9da9562b23726af646a4910e30ced8a76231afa43edf6e9b421e0c4d1"
+  }
+}

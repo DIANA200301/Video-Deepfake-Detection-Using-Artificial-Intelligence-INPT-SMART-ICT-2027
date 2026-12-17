@@ -1,0 +1,160 @@
+{
+  "runtime": {
+    "seconds": 3.730843969000489,
+    "device": "cpu",
+    "signature": "4d040f1e05d65ce774f01bdc7703c4fa8c13f16609afce269f073a24eb1da7db",
+    "processed": 30,
+    "reused": 0
+  },
+  "frames": 30,
+  "faces": 30,
+  "bytes": 1755535,
+  "partition": {
+    "train": {
+      "total": 15,
+      "success": 15,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 15
+      }
+    },
+    "validation": {
+      "total": 15,
+      "success": 15,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 15
+      }
+    }
+  },
+  "label": {
+    "1": {
+      "total": 20,
+      "success": 20,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 20
+      }
+    },
+    "0": {
+      "total": 10,
+      "success": 10,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 10
+      }
+    }
+  },
+  "source": {
+    "Celeb-real": {
+      "total": 10,
+      "success": 10,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 10
+      }
+    },
+    "Celeb-synthesis": {
+      "total": 10,
+      "success": 10,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 10
+      }
+    },
+    "YouTube-real": {
+      "total": 10,
+      "success": 10,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 10
+      }
+    }
+  },
+  "partition_label": {
+    "train/1": {
+      "total": 10,
+      "success": 10,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 10
+      }
+    },
+    "train/0": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    },
+    "validation/1": {
+      "total": 10,
+      "success": 10,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 10
+      }
+    },
+    "validation/0": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    }
+  },
+  "partition_source": {
+    "train/Celeb-real": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    },
+    "train/Celeb-synthesis": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    },
+    "train/YouTube-real": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    },
+    "validation/Celeb-real": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    },
+    "validation/Celeb-synthesis": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    },
+    "validation/YouTube-real": {
+      "total": 5,
+      "success": 5,
+      "rate": 1.0,
+      "statuses": {
+        "ok": 5
+      }
+    }
+  },
+  "failure_gap_fake_minus_real_pp": 0.0,
+  "celebrity_failure_gap_pp": 0.0
+}

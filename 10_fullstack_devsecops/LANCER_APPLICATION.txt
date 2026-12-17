@@ -1,0 +1,37 @@
+PRISME — Lancer l’application sous Windows avec Ubuntu WSL
+==========================================================
+
+1. Ouvrir Ubuntu
+   Dans le menu Démarrer de Windows, cherche Ubuntu et ouvre-le.
+
+2. Démarrer l’application
+   Copie les quatre lignes suivantes ensemble dans Ubuntu et appuie sur Entrée.
+
+cd /mnt/c/Users/moham/Documents/3INE/deepFake/10_fullstack_devsecops
+export API_PYTHON="$HOME/ns-3-dev/.venv/bin/python"
+export MODEL_PYTHON="$HOME/.venvs/deepfake-mtcnn/bin/python"
+DEVICE=cuda bash run.sh
+
+   Attends le message « Application startup complete ».
+   Laisse ce terminal ouvert pendant toute l’utilisation.
+
+   Si le démarrage échoue à cause de CUDA, appuie sur Ctrl+C puis lance
+   cette commande dans le même terminal pour utiliser le processeur.
+
+DEVICE=cpu bash run.sh
+
+3. Ouvrir l’application
+   Dans Chrome ou Edge sous Windows, ouvre cette adresse.
+
+http://127.0.0.1:8080
+
+4. Analyser une vidéo
+   Sélectionne un fichier MP4 de confiance (100 Mo et 60 secondes maximum).
+   Clique sur « Lancer l’analyse » et attends le résultat.
+   Si tu vois « Indices insuffisants », le modèle ne peut pas conclure.
+
+5. Arrêter l’application
+   Retourne dans Ubuntu et appuie sur Ctrl+C.
+
+Si la page ne s’ouvre pas, vérifie que le serveur est toujours lancé.
+Pour plus de détails, ouvre GUIDE_PHASE_10.md dans le même dossier.

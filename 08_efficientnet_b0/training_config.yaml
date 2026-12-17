@@ -1,0 +1,13 @@
+seed: 42
+batch_size: 16
+num_workers: 2
+amp: true
+weight_decay: 0.0001
+patience: 5
+epochs_a: 5
+epochs_b: 15
+lr_a: 0.001
+head_lr_b: 0.0001
+backbone_lr_b: 0.00001
+# Stage B epoch -> number of final torchvision features groups
+unfreeze: {1: 2, 4: 3, 8: 4}

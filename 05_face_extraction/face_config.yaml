@@ -1,0 +1,6 @@
+confidence: 0.95
+margin: 0.15
+batch_size: 2
+threads: 3
+min_face_size: 20
+device: auto

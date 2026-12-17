@@ -1,0 +1,82 @@
+name: prisme
+x-restricted: &restricted
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  pids_limit: 128
+  networks: [private]
+services:
+  backend:
+    <<: *restricted
+    image: prisme-api:local
+    build:
+      context: ..
+      dockerfile: 10_fullstack_devsecops/backend/Dockerfile
+    environment:
+      MAX_BYTES: ${MAX_BYTES:-100000000}
+      MAX_SECONDS: ${MAX_SECONDS:-60}
+      JOB_TIMEOUT: ${JOB_TIMEOUT:-180}
+      DEVICE: cpu
+    volumes:
+      - type: bind
+        source: ../08_efficientnet_b0/best_model.pth
+        target: /srv/08_efficientnet_b0/best_model.pth
+        read_only: true
+        bind:
+          create_host_path: false
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=400m,mode=1777"]
+    mem_limit: 4g
+    cpus: 4.0
+  frontend:
+    <<: *restricted
+    image: prisme-web:local
+    build: ./frontend
+    tmpfs: ["/tmp:rw,noexec,nosuid,nodev,size=32m,mode=1777"]
+    ports: ["127.0.0.1:${WEB_PORT:-8080}:8080"]
+    networks: [private, edge]
+    depends_on:
+      backend:
+        condition: service_healthy
+    mem_limit: 128m
+    cpus: 0.5
+  prometheus:
+    <<: *restricted
+    image: prom/prometheus:v3.5.0
+    profiles: [monitoring]
+    volumes:
+      - ./infra/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - metrics:/prometheus
+    command: ["--config.file=/etc/prometheus/prometheus.yml","--storage.tsdb.path=/prometheus","--storage.tsdb.retention.time=48h"]
+    mem_limit: 512m
+    cpus: 0.5
+  grafana:
+    <<: *restricted
+    image: grafana/grafana:12.2.0
+    profiles: [monitoring]
+    networks: [private, edge]
+    environment:
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_SECURITY_DISABLE_INITIAL_ADMIN_CREATION: "true"
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Viewer
+      GF_AUTH_DISABLE_LOGIN_FORM: "true"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /dashboards/prisme.json
+    tmpfs: ["/tmp:rw,nosuid,nodev,size=32m,mode=1777"]
+    ports: ["127.0.0.1:${GRAFANA_PORT:-3000}:3000"]
+    volumes:
+      - grafana:/var/lib/grafana
+      - ./infra/datasource.yml:/etc/grafana/provisioning/datasources/local.yml:ro
+      - ./infra/provider.yml:/etc/grafana/provisioning/dashboards/local.yml:ro
+      - ./infra/prisme.json:/dashboards/prisme.json:ro
+    depends_on: [prometheus]
+    mem_limit: 512m
+    cpus: 1.0
+networks:
+  private:
+    internal: true
+  edge: {}
+volumes:
+  metrics: {}
+  grafana: {}

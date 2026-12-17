@@ -1,0 +1,8 @@
+**
+!package.json
+!package-lock.json
+!*.cjs
+!app.js
+!index.html
+!styles.css
+!nginx.conf

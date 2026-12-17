@@ -1,0 +1,20 @@
+seed: 42
+batch_size: 32
+num_workers: 0
+copy_batches: false
+drop_last: false
+shuffle_train: true
+weighted_sampler: false
+weighted_loss: false
+torch_threads: 2
+normalization: imagenet
+mean: [0.485, 0.456, 0.406]
+std: [0.229, 0.224, 0.225]
+flip_probability: 0.5
+rotation_degrees: 3
+brightness: 0.06
+contrast: 0.06
+benchmark:
+  batch_sizes: [16, 32, 64]
+  workers: [0, 2]
+  samples: 512

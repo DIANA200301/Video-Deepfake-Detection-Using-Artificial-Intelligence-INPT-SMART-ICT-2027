@@ -1,0 +1,194 @@
+{
+  "seed": 42,
+  "partitions": {
+    "train": {
+      "total": 870,
+      "groups": 292,
+      "labels": {
+        "1": 293,
+        "0": 577
+      },
+      "sources": {
+        "Celeb-real": 117,
+        "Celeb-synthesis": 577,
+        "YouTube-real": 176
+      },
+      "identity_tokens": [
+        "id0",
+        "id1",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id16",
+        "id17",
+        "id2",
+        "id3",
+        "id4",
+        "id5",
+        "id6",
+        "id7",
+        "id8",
+        "id9"
+      ]
+    },
+    "validation": {
+      "total": 218,
+      "groups": 73,
+      "labels": {
+        "1": 73,
+        "0": 145
+      },
+      "sources": {
+        "Celeb-real": 29,
+        "Celeb-synthesis": 145,
+        "YouTube-real": 44
+      },
+      "identity_tokens": [
+        "id0",
+        "id1",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id16",
+        "id17",
+        "id2",
+        "id3",
+        "id4",
+        "id6",
+        "id7",
+        "id8",
+        "id9"
+      ]
+    },
+    "test": {
+      "total": 100,
+      "groups": 42,
+      "labels": {
+        "1": 38,
+        "0": 62
+      },
+      "sources": {
+        "Celeb-real": 8,
+        "Celeb-synthesis": 62,
+        "YouTube-real": 30
+      },
+      "identity_tokens": [
+        "id0",
+        "id1",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id16",
+        "id17",
+        "id2",
+        "id3",
+        "id4",
+        "id6",
+        "id7",
+        "id9"
+      ]
+    },
+    "excluded": {
+      "total": 15,
+      "groups": 8,
+      "labels": {
+        "1": 4,
+        "0": 11
+      },
+      "sources": {
+        "Celeb-real": 4,
+        "Celeb-synthesis": 11
+      },
+      "identity_tokens": [
+        "id0",
+        "id10",
+        "id12",
+        "id2",
+        "id3",
+        "id4",
+        "id6",
+        "id7",
+        "id9"
+      ]
+    }
+  },
+  "intersections": {
+    "train-validation": {
+      "video_id": 0,
+      "family": 0,
+      "group_id": 0,
+      "sha256": 0,
+      "visual": 0,
+      "shared_ids": [
+        "id0",
+        "id1",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id16",
+        "id17",
+        "id2",
+        "id3",
+        "id4",
+        "id6",
+        "id7",
+        "id8",
+        "id9"
+      ]
+    },
+    "train-test": {
+      "video_id": 0,
+      "family": 0,
+      "group_id": 0,
+      "sha256": 0,
+      "visual": 0,
+      "shared_ids": [
+        "id0",
+        "id1",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id16",
+        "id17",
+        "id2",
+        "id3",
+        "id4",
+        "id6",
+        "id7",
+        "id9"
+      ]
+    },
+    "validation-test": {
+      "video_id": 0,
+      "family": 0,
+      "group_id": 0,
+      "sha256": 0,
+      "visual": 0,
+      "shared_ids": [
+        "id0",
+        "id1",
+        "id10",
+        "id11",
+        "id12",
+        "id13",
+        "id16",
+        "id17",
+        "id2",
+        "id3",
+        "id4",
+        "id6",
+        "id7",
+        "id9"
+      ]
+    }
+  },
+  "visual_links": 3097,
+  "cross_family_links": 9,
+  "corroborated": 795,
+  "ambiguous_supported": 56
+}

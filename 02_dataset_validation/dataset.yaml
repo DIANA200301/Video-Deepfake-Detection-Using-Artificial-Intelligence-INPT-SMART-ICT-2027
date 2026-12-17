@@ -1,0 +1,3 @@
+root: data/raw/Celeb-DF
+seed: 42
+sample_per_source: 1

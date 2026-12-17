@@ -1,0 +1,11 @@
+candidate: EfficientNet-B0
+primary_threshold: 0.6591892287135124
+secondary_threshold: 0.30511687536491083
+positive: 0
+aggregation: mean_frame_softmax_zero
+batch_size: 16
+cpu_threads: 3
+seed: 42
+bootstrap_replicates: 2000
+interval: [2.5, 97.5]
+calibration_bins: 10

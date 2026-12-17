@@ -1,0 +1,6 @@
+## Ordered roadmap
+
+1. Complete metadata and quality checks after smoke validation and approval for full decode.
+2. Lock the official test paths. Among 1,103 remaining paths investigate both IDs in names like id0_id16_0000 against real id0_0000 and id16_0000. Suffixes alone cannot establish lineage. Check hashes and near duplicates including YouTube clips. Group confirmed related footage into connected components, split development groups with seed 42, measure identity and source overlap across all pairs and disclose unavoidable official overlap. Never split frames independently.
+3. Sample 20 uniform distinct frames where possible, log short clips, resume from verified outputs, run MTCNN and inspect 224×224 crops and misses before training.
+4. Build lazy PyTorch Dataset and seeded DataLoader starting with zero workers. Augment training only. Compare baseline CNN with pretrained EfficientNet-B0 under identical splits. Test training-only class weighting, tune learning rate, batch size and freezing on validation, checkpoint by video ROC-AUC. Average frame fake probabilities per video, report missing predictions and freeze threshold before testing. Compare accuracy, precision, recall, F1, ROC-AUC and confusion matrices with fake as positive (invert source labels). Evaluate frozen models on an independent deduplicated dataset before serving.

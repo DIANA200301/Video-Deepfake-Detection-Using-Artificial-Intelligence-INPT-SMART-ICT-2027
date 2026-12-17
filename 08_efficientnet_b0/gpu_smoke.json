@@ -1,0 +1,157 @@
+{
+  "config": {
+    "seed": 42,
+    "batch_size": 16,
+    "num_workers": 2,
+    "amp": true,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "epochs_a": 5,
+    "epochs_b": 15,
+    "lr_a": 0.001,
+    "head_lr_b": 0.0001,
+    "backbone_lr_b": 1e-05,
+    "unfreeze": {
+      "1": 2,
+      "4": 3,
+      "8": 4
+    }
+  },
+  "phase6": {
+    "seed": 42,
+    "batch_size": 32,
+    "num_workers": 0,
+    "copy_batches": false,
+    "drop_last": false,
+    "shuffle_train": true,
+    "weighted_sampler": false,
+    "weighted_loss": false,
+    "torch_threads": 2,
+    "normalization": "imagenet",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "flip_probability": 0.5,
+    "rotation_degrees": 3,
+    "brightness": 0.06,
+    "contrast": 0.06,
+    "benchmark": {
+      "batch_sizes": [
+        16,
+        32,
+        64
+      ],
+      "workers": [
+        0,
+        2
+      ],
+      "samples": 512
+    }
+  },
+  "hashes": {
+    "05_face_extraction/face_metadata.csv": "4e2e2213f650ab9f2277bd61d92fa3f6e5abf1d2c2986d2a1fb5b5e52fb160ab",
+    "03_dataset_splitting/train.csv": "eaab895e3aa843146c7a800393fa9691a5184f7f8d559c41cad00b33d2e825dc",
+    "03_dataset_splitting/validation.csv": "b840be8b69a9008a891b931ae347af7ae31f518ea6575a5f3123040e3eb3f20a",
+    "03_dataset_splitting/grouping_manifest.csv": "68529e6178043555183af8fcb6ec57ed792457fbb20b3ed918dcf115b71c4638",
+    "06_dataset_dataloader/dataset_config.yaml": "49f6009d94f0419eec346aaebed96c542e08f555f74945c9101b265346d66d29",
+    "06_dataset_dataloader/transforms.py": "84fa455ba44884e6fe5ab4dea8733b6e371ed0a48df6e04d52bedc72d0cddee6",
+    "06_dataset_dataloader/dataset.py": "5dbf47683471c5e4a23aeb1ccdfbf95cc89c401e128d1fa9b2203ca9cd25eaaf",
+    "06_dataset_dataloader/dataloader.py": "e20272ea035f4984d0c25f6447273124979ae05007186b477012992948591b91",
+    "08_efficientnet_b0/train.py": "0f457eaf9f1696ef6919d59d5e3ffc8a0d1d9441ba7b625e074c73ab5d36ba3a",
+    "08_efficientnet_b0/metrics.py": "2db2e9be7f3c5d5c036360cee222ffed70999e0b6a4d6fb986483c370ab71c31",
+    "08_efficientnet_b0/model.py": "e203c231678bc79bbc948ba53ca7a323cd3dd4de432155b63a6fc301728921ef",
+    "08_efficientnet_b0/evaluate.py": "61bdd8cd2e18c84a3d8ac9bc3adff28e1926d187beabbc1bea0d2e6791bb5139",
+    "07_baseline_cnn/metrics.py": "15940bd21e497e5367d7a20440054bb6af26d9bbda4abe60be4ded7de2ad5f8f",
+    "07_baseline_cnn/validation_predictions.csv": "b36ca9fdb48431474a0377a7c75cc137f957f8bb514c14715dcaa3662cc26c6e",
+    "07_baseline_cnn/training_statistics.json": "5b482f08be65e078ee8098324d9346f66c1730aed8fbb0f92a1f4a0f396571dc",
+    "07_baseline_cnn/best_model.pth": "a62e2901f456491168da231111a17dee8d83b2bf4e87a68092a6ae11aecc6f89",
+    "08_efficientnet_b0/training_config.yaml": "706edc09af0224027d919ff22f465835040a9255bb28daba183a7a456ab9104b",
+    "efficientnet_b0_rwightman-7f5810bc.pth": "7f5810bc96def8f7552d5b7e68d53c4786f81167d28291b21c0d90e1fca14934"
+  },
+  "parameters": {
+    "0": {
+      "total": 4010110,
+      "frozen": 4007548,
+      "trainable": 2562
+    },
+    "2": {
+      "total": 4010110,
+      "frozen": 2878156,
+      "trainable": 1131954
+    },
+    "3": {
+      "total": 4010110,
+      "frozen": 851808,
+      "trainable": 3158302
+    },
+    "4": {
+      "total": 4010110,
+      "frozen": 308660,
+      "trainable": 3701450
+    }
+  },
+  "python": "3.12.3",
+  "torch": "2.2.2+cu121",
+  "torchvision": "0.17.2+cu121",
+  "cuda": true,
+  "versions": {
+    "numpy": "1.26.4",
+    "Pillow": "10.2.0",
+    "PyYAML": "6.0.2",
+    "opencv-python-headless": "4.10.0.84"
+  },
+  "baseline": {
+    "model": "CNN",
+    "status": "measured",
+    "threshold": 0.6591892287135124,
+    "parameters": 389410,
+    "training_seconds": 2391.3489585450006,
+    "peak_allocated_mib": 386.4169921875,
+    "peak_reserved_mib": 566.0,
+    "checkpoint_bytes": 2020578,
+    "ms_per_image": null,
+    "frame_loss": 0.3428203273309751,
+    "frame_accuracy": 0.8318807339449541,
+    "frame_balanced_accuracy": 0.8447118564005669,
+    "frame_precision": 0.932189868368568,
+    "frame_recall": 0.8058620689655173,
+    "frame_f1": 0.8644349916774552,
+    "frame_roc_auc": 0.928985238545111,
+    "frame_tp": 2337,
+    "frame_fn": 563,
+    "frame_fp": 170,
+    "frame_tn": 1290,
+    "video_loss": 0.2712426409956812,
+    "video_accuracy": 0.8853211009174312,
+    "video_balanced_accuracy": 0.9035899858290033,
+    "video_precision": 0.9761904761904762,
+    "video_recall": 0.8482758620689655,
+    "video_f1": 0.9077490774907749,
+    "video_roc_auc": 0.9548417572035901,
+    "video_tp": 123,
+    "video_fn": 22,
+    "video_fp": 3,
+    "video_tn": 70
+  },
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "cuda_runtime": "12.1",
+  "probe": {
+    "losses": [
+      0.7234344482421875,
+      0.678466796875,
+      0.6446380615234375,
+      0.6964111328125
+    ],
+    "validation_frames": 16,
+    "main_peak_rss_mib": 1721.18,
+    "allocated_peak_mib": 371.19580078125,
+    "reserved_peak_mib": 638.0
+  }
+}

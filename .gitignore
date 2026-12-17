@@ -1,0 +1,131 @@
+
+# ============================
+# Python
+# ============================
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# ============================
+# Environnements virtuels
+# ============================
+.venv/
+venv/
+env/
+.venvs/
+
+# ============================
+# Datasets
+# ============================
+data/
+datasets/
+dataset/
+Celeb-DF/
+Celeb-DF-v2/
+raw/
+frames/
+faces/
+processed/
+
+# ============================
+# Videos
+# ============================
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.m4v
+
+# ============================
+# Modeles Deep Learning
+# ============================
+*.pth
+*.pt
+*.ckpt
+*.onnx
+*.h5
+*.keras
+*.safetensors
+checkpoints/
+weights/
+
+# ============================
+# Donnees generees
+# ============================
+*.npy
+*.npz
+*.pkl
+*.joblib
+*.parquet
+uploads/
+outputs/
+runs/
+logs/
+*.log
+
+# ============================
+# React / Node.js
+# ============================
+node_modules/
+dist/
+build/
+.vite/
+.next/
+coverage/
+
+# ============================
+# Secrets et configuration
+# ============================
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+credentials.json
+
+# ============================
+# Docker
+# ============================
+docker-data/
+volumes/
+
+# ============================
+# Systeme et IDE
+# ============================
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# ============================
+# Archives
+# ============================
+*.zip
+*.tar
+*.tar.gz
+*.rar
+*.7z
+
+
+# Local experiment records, per-video results and image previews
+/0*/*.csv
+/0*/*.jsonl
+/0*/fontlist-*.json
+/0*/*environment.json
+/0*/runtime.json
+/0*/smoke_runtime.json
+/0*/*samples.png
+/05_face_extraction/misses.png
+/05_face_extraction/review.png
+/09_final_evaluation/error_examples.png
+/09_final_evaluation/error_analysis.md
+/09_final_evaluation/scores.json
+/09_final_evaluation/inference_benchmark.json
+/02_dataset_validation/dataset_statistics.json
+/01_project_analysis/environment_report.md

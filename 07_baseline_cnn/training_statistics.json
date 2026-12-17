@@ -1,0 +1,125 @@
+{
+  "mode": "full",
+  "versions": {
+    "torch": "2.2.2+cu121",
+    "torchvision": "0.17.2+cu121",
+    "numpy": "1.26.4",
+    "Pillow": "10.2.0",
+    "PyYAML": "6.0.2",
+    "opencv-python-headless": "4.10.0.84"
+  },
+  "cuda_runtime": "12.1",
+  "config": {
+    "batch_size": 16,
+    "num_workers": 2,
+    "seed": 42,
+    "epochs": 20,
+    "lr": 0.001,
+    "weight_decay": 0.0001,
+    "patience": 5,
+    "scheduler_patience": 2,
+    "weighted_loss": false,
+    "amp": true
+  },
+  "phase6_defaults": {
+    "seed": 42,
+    "batch_size": 32,
+    "num_workers": 0,
+    "copy_batches": false,
+    "drop_last": false,
+    "shuffle_train": true,
+    "weighted_sampler": false,
+    "weighted_loss": false,
+    "torch_threads": 2,
+    "normalization": "imagenet",
+    "mean": [
+      0.485,
+      0.456,
+      0.406
+    ],
+    "std": [
+      0.229,
+      0.224,
+      0.225
+    ],
+    "flip_probability": 0.5,
+    "rotation_degrees": 3,
+    "brightness": 0.06,
+    "contrast": 0.06,
+    "benchmark": {
+      "batch_sizes": [
+        16,
+        32,
+        64
+      ],
+      "workers": [
+        0,
+        2
+      ],
+      "samples": 512
+    }
+  },
+  "hashes": {
+    "05_face_extraction/face_metadata.csv": "4e2e2213f650ab9f2277bd61d92fa3f6e5abf1d2c2986d2a1fb5b5e52fb160ab",
+    "03_dataset_splitting/train.csv": "eaab895e3aa843146c7a800393fa9691a5184f7f8d559c41cad00b33d2e825dc",
+    "03_dataset_splitting/validation.csv": "b840be8b69a9008a891b931ae347af7ae31f518ea6575a5f3123040e3eb3f20a",
+    "03_dataset_splitting/grouping_manifest.csv": "68529e6178043555183af8fcb6ec57ed792457fbb20b3ed918dcf115b71c4638",
+    "06_dataset_dataloader/dataset_config.yaml": "49f6009d94f0419eec346aaebed96c542e08f555f74945c9101b265346d66d29",
+    "06_dataset_dataloader/transforms.py": "84fa455ba44884e6fe5ab4dea8733b6e371ed0a48df6e04d52bedc72d0cddee6",
+    "06_dataset_dataloader/dataset.py": "5dbf47683471c5e4a23aeb1ccdfbf95cc89c401e128d1fa9b2203ca9cd25eaaf",
+    "06_dataset_dataloader/dataloader.py": "e20272ea035f4984d0c25f6447273124979ae05007186b477012992948591b91",
+    "07_baseline_cnn/train.py": "06af0ccab73a99d709493ac448ef8a676c66fa3b91173eda83ad8354c91de749",
+    "07_baseline_cnn/metrics.py": "15940bd21e497e5367d7a20440054bb6af26d9bbda4abe60be4ded7de2ad5f8f",
+    "07_baseline_cnn/model.py": "05efad4a548d3073575bdbed36fa85e0e244732fac7d0f3427239022b5a3a926",
+    "07_baseline_cnn/evaluate.py": "bd4fc2cbb7ff8d9b4821dc496820b3770e7e875439c0c9d918016de331e0b845"
+  },
+  "probe": {
+    "loss": 0.7185821533203125,
+    "main_peak_rss_mib": 1419.38,
+    "allocated_peak_mib": 378.65087890625,
+    "reserved_peak_mib": 760.0
+  },
+  "device": "cuda",
+  "gpu": "NVIDIA GeForce RTX 3050 6GB Laptop GPU",
+  "python": "3.12.3",
+  "torch": "2.2.2+cu121",
+  "torchvision": "0.17.2+cu121",
+  "numpy": "1.26.4",
+  "trainable": 389410,
+  "epochs": 20,
+  "best_epoch": 19,
+  "video_auc": 0.9548417572035901,
+  "frames": {
+    "train": 17390,
+    "validation": 4360
+  },
+  "videos": {
+    "train": 870,
+    "validation": 218
+  },
+  "threshold": 0.6591892287135124,
+  "metrics": {
+    "frame_loss": 0.3428203273309751,
+    "frame_accuracy": 0.8318807339449541,
+    "frame_balanced_accuracy": 0.8447118564005669,
+    "frame_precision": 0.932189868368568,
+    "frame_recall": 0.8058620689655173,
+    "frame_f1": 0.8644349916774552,
+    "frame_roc_auc": 0.928985238545111,
+    "frame_tp": 2337,
+    "frame_fn": 563,
+    "frame_fp": 170,
+    "frame_tn": 1290,
+    "video_loss": 0.2712426409956812,
+    "video_accuracy": 0.8853211009174312,
+    "video_balanced_accuracy": 0.9035899858290033,
+    "video_precision": 0.9761904761904762,
+    "video_recall": 0.8482758620689655,
+    "video_f1": 0.9077490774907749,
+    "video_roc_auc": 0.9548417572035901,
+    "video_tp": 123,
+    "video_fn": 22,
+    "video_fp": 3,
+    "video_tn": 70
+  }
+}

@@ -1,0 +1,15 @@
+services:
+  backend:
+    image: prisme-api:cuda
+    build:
+      args:
+        TORCH_INDEX: cu121
+    environment:
+      DEVICE: cuda
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]

@@ -1,0 +1,78 @@
+name: Phase 10 local build and security
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  controls:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    defaults:
+      run:
+        working-directory: 10_fullstack_devsecops
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg
+          python -m pip install ruff==0.12.5 bandit==1.8.6 pip-audit==2.9.0 playwright==1.55.0
+          python -m pip install -r backend/requirements-test.txt
+          python -m playwright install --with-deps chromium
+      - name: Frontend build, lint and tests
+        run: |
+          cd frontend
+          npm ci --ignore-scripts --no-audit
+          npx --yes eslint@9.31.0 app.js logic.cjs build.cjs test.cjs
+          node test.cjs
+          npm run build
+          node --check bundle.js
+      - name: API tests
+        if: always()
+        run: |
+          ruff check backend tests
+          python -m unittest discover -v
+      - name: Browser smoke with synthetic API
+        if: always()
+        run: |
+          python -m http.server 8080 --bind 127.0.0.1 --directory frontend >/dev/null 2>&1 &
+          pid=$!
+          trap 'kill "$pid"' EXIT
+          python tests/browser.py
+      - name: Secret scan with redacted findings
+        if: always()
+        run: docker run --rm -v "$GITHUB_WORKSPACE:/repo:ro" zricethezav/gitleaks:v8.24.3 git /repo --redact
+      - name: Static Python analysis
+        if: always()
+        run: bandit -r backend
+      - name: Python advisories
+        if: always()
+        run: pip-audit -r backend/requirements.txt -r backend/requirements-model.txt
+      - name: NPM advisories
+        if: always()
+        run: cd frontend && npm audit
+      - name: Build private CPU images without training data
+        if: always()
+        run: |
+          docker compose --profile monitoring config -q
+          docker compose -f docker-compose.yml -f docker-compose.gpu.yml config -q
+          docker compose build
+          docker run --rm --network none prisme-api:local python -c 'import backend.main,cv2,torch,facenet_pytorch'
+          docker run --rm --network none --add-host backend:127.0.0.1 --entrypoint nginx prisme-web:local -t
+      - name: Container SBOM and security gates
+        if: always()
+        run: bash infra/scan.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phase10-sboms
+          path: 10_fullstack_devsecops/reports/*.cdx.json
+          retention-days: 7

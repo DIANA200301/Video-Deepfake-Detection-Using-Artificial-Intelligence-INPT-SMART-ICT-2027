@@ -1,0 +1,11 @@
+model: EfficientNet-B0
+threshold: 0.6591892287135124
+min_usable_faces: 5
+samples: 20
+confidence: 0.95
+min_face_size: 20
+margin: 0.15
+max_frames: 18000
+max_pixels: 8294400
+max_bytes: 536870912
+normalization: imagenet
